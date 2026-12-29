@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ONLY TEAM: una comunidad, una identidad, un equipo.">
+  <title>ONLY TEAM — Comunidad oficial</title>
+  <style>
+    :root{--bg:#f5f5f3;--ink:#111;--muted:#666;--line:#deded9;--card:#fff;--dark:#101010;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.55}
+    a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(245,245,243,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-size:20px;font-weight:900;letter-spacing:.14em}.brand span{font-weight:400}
+    nav{display:flex;gap:25px;align-items:center;font-size:13px;color:#444}nav a:hover{color:#999}
+    .menu{display:none;border:1px solid var(--line);background:white;border-radius:8px;padding:9px 12px;font-size:18px}
+    .hero{background:var(--dark);color:white;padding:112px 0 105px;overflow:hidden;position:relative}
+    .hero:after{content:"OT";position:absolute;right:-25px;bottom:-130px;font-size:clamp(260px,40vw,520px);font-weight:900;letter-spacing:-.12em;color:rgba(255,255,255,.035);line-height:1}
+    .eyebrow{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:#aaa;font-weight:700}
+    h1{font-size:clamp(48px,8vw,94px);line-height:.98;letter-spacing:-.065em;margin:22px 0;max-width:850px}
+    .hero p{color:#bdbdbd;max-width:520px;font-size:17px;margin:0 0 32px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border:1px solid white;border-radius:5px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transition:.2s}
+    .btn.primary{background:white;color:#111}.btn:hover{transform:translateY(-2px);opacity:.85}
+    section{padding:88px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:32px}
+    .kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#777;font-weight:800}
+    h2{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.05em;margin:10px 0 0}
+    .intro{max-width:430px;color:var(--muted);font-size:14px}
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+    .about-copy{font-size:19px;max-width:650px}.about-note{border-left:2px solid #111;padding:5px 0 5px 20px;color:#666;font-size:14px}
+    .stat-panel{background:#e9e9e5;padding:32px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between}
+    .stat-panel strong{font-size:60px;letter-spacing:-.07em;line-height:1}.stat-panel span{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#666}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{background:var(--card);border:1px solid var(--line);padding:25px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+    .card:hover{transform:translateY(-4px);border-color:#999}.number{font-size:11px;color:#888;letter-spacing:.15em}
+    .card h3{font-size:22px;letter-spacing:-.04em;margin:20px 0 7px}.card p{font-size:13px;color:#777;margin:0}
+    .tag{font-size:10px;text-transform:uppercase;letter-spacing:.15em;font-weight:800;color:#777}
+    .members{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .member{background:#e9e9e5;padding:20px;min-height:185px;display:flex;flex-direction:column;justify-content:end}
+    .avatar{width:48px;height:48px;border:1px solid #bbb;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:800;margin-bottom:auto}
+    .member h3{margin:20px 0 0;font-size:17px}.member p{margin:2px 0 0;color:#777;font-size:12px}
+    .news{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .news article{border-top:1px solid #aaa;padding:18px 0}.news time{font-size:10px;color:#888;letter-spacing:.13em;text-transform:uppercase}
+    .news h3{font-size:20px;letter-spacing:-.03em;line-height:1.2;margin:14px 0 8px}.news p{font-size:13px;color:#777}
+    .contact{background:#111;color:#fff}.contact .intro{color:#aaa}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}
+    .contact-links{display:grid;gap:10px}.contact-link{border-bottom:1px solid #444;padding:14px 0;display:flex;justify-content:space-between;font-size:14px}.contact-link span{color:#aaa}
+    footer{background:#111;color:#888;border-top:1px solid #333;padding:24px 0;font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .hint{background:#fff7df;border:1px solid #ead9a7;color:#594719;padding:13px 15px;border-radius:6px;font-size:12px;margin-top:22px}
+    @media(max-width:800px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--bg);padding:20px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.menu{display:block}nav.open{display:flex}.about-grid,.contact-grid{grid-template-columns:1fr}.cards,.news{grid-template-columns:1fr 1fr}.members{grid-template-columns:1fr 1fr}.hero{padding:85px 0}}
+    @media(max-width:520px){.wrap{width:min(var(--max),calc(100% - 32px))}section{padding:65px 0}.section-head{display:block}.intro{margin-top:18px}.cards,.news{grid-template-columns:1fr}.hero p{font-size:15px}.stat-panel{min-height:180px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio">ONLY <span>TEAM</span></a>
+    <button class="menu" aria-label="Abrir menú" aria-expanded="false" onclick="toggleMenu()">☰</button>
+    <nav id="nav">
+      <a href="#nosotros" onclick="closeMenu()">Nosotros</a>
+      <a href="#comunidades" onclick="closeMenu()">Comunidades</a>
+      <a href="#integrantes" onclick="closeMenu()">Integrantes</a>
+      <a href="#noticias" onclick="closeMenu()">Noticias</a>
+      <a href="#contacto" onclick="closeMenu()">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div class="eyebrow">Comunidad oficial · Desde 2026</div>
+      <h1>UNA COMUNIDAD.<br>UNA IDENTIDAD.</h1>
+      <p>Un espacio para conectar comunidades, compartir ideas y construir algo en equipo.</p>
+      <div class="actions">
+        <a class="btn primary" href="#comunidades">Explorar comunidades</a>
+        <a class="btn" href="#nosotros">Conócenos</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="nosotros">
+    <div class="wrap">
+      <div class="section-head"><div><div class="kicker">01 / Nosotros</div><h2>Más que un nombre.</h2></div>
+        <p class="intro">ONLY TEAM reúne personas y comunidades bajo una misma identidad. Este espacio es el punto de encuentro para conocer lo que hacemos.</p></div>
+      <div class="about-grid">
+        <p class="about-copy">Creemos en la colaboración, el respeto y las ideas compartidas. Queremos crecer como comunidad sin perder lo que nos hace únicos.</p>
+        <div class="stat-panel"><span>Nuestra esencia</span><strong>OT.</strong><span>Conectar · Crear · Compartir</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comunidades">
+    <div class="wrap">
+      <div class="section-head"><div><div class="kicker">02 / Comunidades</div><h2>Un mismo equipo.<br>Distintos espacios.</h2></div>
+        <p class="intro">Conoce los espacios que hacen parte de Only Team. Reemplaza estas tarjetas con los nombres, descripciones y enlaces oficiales.</p></div>
+      <div class="cards">
+        <article class="card"><div class="number">COMUNIDAD 01</div><div><h3>Comunidad principal</h3><p>Agrega aquí una breve descripción de esta comunidad.</p></div><div class="tag">Enlace pendiente ↗</div></article>
+        <article class="card"><div class="number">COMUNIDAD 02</div><div><h3>Segunda comunidad</h3><p>Agrega aquí una breve descripción de esta comunidad.</p></div><div class="tag">Enlace pendiente ↗</div></article>
+        <article class="card"><div class="number">COMUNIDAD 03</div><div><h3>Próximamente</h3><p>Este espacio está listo para una nueva comunidad.</p></div><div class="tag">Más información pronto</div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="integrantes">
+    <div class="wrap">
+      <div class="section-head"><div><div class="kicker">03 / Integrantes</div><h2>Las personas detrás.</h2></div>
+        <p class="intro">Equipo administrativo: David y Camilo. También forman parte Euniz, Juses, Evely, Leo y Abril. ¡Estamos creciendo y esperamos a más integrantes!</p></div>
+      <div class="members">
+        <article class="member"><div class="avatar">D</div><h3>David</h3><p>Administrador</p></article>
+        <article class="member"><div class="avatar">C</div><h3>Camilo</h3><p>Administrador</p></article>
+        <article class="member"><div class="avatar">E</div><h3>Euniz</h3><p>Integrante</p></article>
+        <article class="member"><div class="avatar">J</div><h3>Juses</h3><p>Integrante</p></article>
+        <article class="member"><div class="avatar">E</div><h3>Evely</h3><p>Integrante</p></article>
+        <article class="member"><div class="avatar">L</div><h3>Leo</h3><p>Integrante</p></article>
+        <article class="member"><div class="avatar">A</div><h3>Abril</h3><p>Integrante</p></article>
+        <article class="member"><div class="avatar">+</div><h3>Estamos creciendo</h3><p>Esperamos a más integrantes</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="noticias">
+    <div class="wrap">
+      <div class="section-head"><div><div class="kicker">04 / Noticias</div><h2>Lo que está pasando.</h2></div>
+        <p class="intro">Publica anuncios, actividades, convocatorias y novedades de Only Team.</p></div>
+      <div class="news">
+        <article><time>ANUNCIO · FECHA</time><h3>Bienvenidos a la página oficial</h3><p>Este espacio se actualizará con las noticias y novedades de la comunidad.</p></article>
+        <article><time>ACTUALIZACIÓN · FECHA</time><h3>Próximamente</h3><p>Agrega aquí información sobre una actividad o actualización.</p></article>
+        <article><time>COMUNIDAD · FECHA</time><h3>Un nuevo comienzo</h3><p>Comparte aquí los logros y momentos importantes del equipo.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="wrap">
+      <div class="section-head"><div><div class="kicker">05 / Contacto</div><h2>Hablemos.</h2></div>
+        <p class="intro">¿Quieres conocer más o formar parte de Only Team? Encuentra aquí nuestros canales oficiales.</p></div>
+      <div class="contact-grid">
+        <div><p style="font-size:22px;max-width:430px">Las comunidades crecen cuando las personas se conectan.</p><p style="color:#aaa;font-size:13px">Contacta a Only Team por WhatsApp o únete a nuestro servidor oficial de Discord.</p></div>
+        <div class="contact-links">
+          <a class="contact-link" href="https://wa.me/573043690647" target="_blank" rel="noopener">WhatsApp <span>Escríbenos ↗</span></a>
+          <a class="contact-link" href="https://discord.gg/rbngs9b5X" target="_blank" rel="noopener">Discord <span>Únete al servidor ↗</span></a>
+          <a class="contact-link" href="#comunidades">Comunidades <span>Próximamente ↗</span></a>
+          <a class="contact-link" href="#noticias">Noticias <span>Ver novedades ↗</span></a>
+        </div>
+      </div>
+      <div class="hint">Antes de publicar: cambia los nombres de ejemplo, añade enlaces reales y confirma qué datos de los integrantes pueden mostrarse públicamente.</div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 ONLY TEAM. Todos los derechos reservados.</span><span>UNA COMUNIDAD. UNA IDENTIDAD.</span></div></footer>
+<script>
+function toggleMenu(){const n=document.getElementById('nav');const b=document.querySelector('.menu');n.classList.toggle('open');b.setAttribute('aria-expanded',n.classList.contains('open'))}
+function closeMenu(){document.getElementById('nav').classList.remove('open');document.querySelector('.menu').setAttribute('aria-expanded','false')}
+function placeholder(e){e.preventDefault();alert('Añade el enlace oficial de esta red social en el archivo HTML.');return false}
+</script>
+</body>
+</html>
