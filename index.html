@@ -11,7 +11,7 @@
     a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
     header{position:sticky;top:0;z-index:10;background:rgba(245,245,243,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
     .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{font-size:20px;font-weight:900;letter-spacing:.14em}.brand span{font-weight:400}
+    .brand{display:flex;align-items:center}.brand img{display:block;width:150px;max-height:58px;object-fit:contain}
     nav{display:flex;gap:25px;align-items:center;font-size:13px;color:#444}nav a:hover{color:#999}
     .menu{display:none;border:1px solid var(--line);background:white;border-radius:8px;padding:9px 12px;font-size:18px}
     .hero{background:var(--dark);color:white;padding:112px 0 105px;overflow:hidden;position:relative}
@@ -52,7 +52,7 @@
 <body>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#inicio">ONLY <span>TEAM</span></a>
+    <a class="brand" href="#inicio" aria-label="Only Team, inicio"><img src="assets/only-team-logo.png" alt="Logo oficial de Only Team"></a>
     <button class="menu" aria-label="Abrir menú" aria-expanded="false" onclick="toggleMenu()">☰</button>
     <nav id="nav">
       <a href="#nosotros" onclick="closeMenu()">Nosotros</a>
@@ -112,6 +112,7 @@
         <article class="member"><div class="avatar">E</div><h3>Evely</h3><p>Integrante</p></article>
         <article class="member"><div class="avatar">L</div><h3>Leo</h3><p>Integrante</p></article>
         <article class="member"><div class="avatar">A</div><h3>Abril</h3><p>Integrante</p></article>
+        <article class="member"><div class="avatar">V</div><h3>Valencia</h3><p>Integrante</p></article>
         <article class="member"><div class="avatar">+</div><h3>Estamos creciendo</h3><p>Esperamos a más integrantes</p></article>
       </div>
     </div>
